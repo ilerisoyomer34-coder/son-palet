@@ -1,5 +1,5 @@
 // Oyunun tüm ayarlanabilir değerleri burada. Sayılar oyun dengesi içindir, gerçek teknik veri değildir.
-export const GAME = { name: 'SON PALET', version: '0.4.0', saveKey: 'sonpalet.v1' };
+export const GAME = { name: 'SON PALET', version: '0.4.1', saveKey: 'sonpalet.v1' };
 export const WORLD = { size: 1024, grid: 513, limit: 488, water: 0 };
 export const PHYS = { dt: 1 / 60, sub: 2, g: 9.81, droop: 0.17, damp: 0.42, travel: 0.34 };
 
@@ -102,8 +102,8 @@ export const MODES = {
 };
 export const MATCH = { time: 12 * 60, tickets: 1000, capTime: 9, drain: 1.6, killCost: 70, zoneR: 24, lineup: 3 };
 export const QUALITY = {
-  low:    { tr: 'Düşük', pr: .8, shadow: 0, grass: 0, treeNear: 60, parts: 350, post: false, view: 900 },
-  medium: { tr: 'Orta', pr: 1, shadow: 1024, grass: 5000, treeNear: 110, parts: 700, post: false, view: 1400 },
-  high:   { tr: 'Yüksek', pr: 1.5, shadow: 2048, grass: 16000, treeNear: 180, parts: 1300, post: true, view: 2200 },
-  ultra:  { tr: 'Ultra', pr: 2, shadow: 4096, grass: 32000, treeNear: 260, parts: 1800, post: true, view: 3000, hdAll: true },
+  low:    { tr: 'Düşük', pr: .8, shadow: 0, grass: 0, treeNear: 38, parts: 260, post: false, view: 700, lite: true, sk: 1 },
+  medium: { tr: 'Orta', pr: 1, shadow: 1024, grass: 3600, treeNear: 65, parts: 500, post: false, view: 1100, lite: true, sk: 3 },
+  high:   { tr: 'Yüksek', pr: 1.25, shadow: 2048, grass: 13000, treeNear: 130, sk: 2, parts: 1300, post: true, view: 2200 },
+  ultra:  { tr: 'Ultra', pr: 2, shadow: 4096, sk: 1, grass: 32000, treeNear: 260, parts: 1800, post: true, view: 3000, hdAll: true },
 };

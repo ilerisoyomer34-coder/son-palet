@@ -1,5 +1,10 @@
 # İlerleme
 
+## 0.4.1
+- Hız: zemin çizimi sadeleşti, telefon için ayrı hafif ışık yolu, gölgeler her karede yenilenmiyor, küçük parçalar tek çizimde, ekran dışı tanklar çizilmiyor, telefonda yarı boy doku
+- Otomatik kalite 1-2 saniyede tepki verir ve bulduğu ayarı hatırlar; güçlü ekran kartı yoksa Orta ayarla başlar
+- Ayarlar'da kare hızı (FPS) göstergesi
+
 ## 0.4.0
 - Yeni harita detayı: 7 ev tipi, kilise, atölye, ahır, taş köprü, çit, duvar, kuyu, araba, fıçı, odun, tabela, lamba, elektrik telleri
 - Yeni ağaçlar (ladin, meşe, huş, kavak), çalı, saz, çiçekli çim, ezilen buğday tarlaları

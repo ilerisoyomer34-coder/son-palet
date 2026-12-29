@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from './vendor-jsm.js';
-import { WORLD } from './config.js'; import { BUILD } from './build.js'; import { mats, TX } from './assets.js'; import { KINDS, foliageMat, impostors, ring } from './flora.js';
+import { WORLD } from './config.js'; import { BUILD } from './build.js'; import { mats, TX, small } from './assets.js'; import { KINDS, foliageMat, impostors, ring } from './flora.js';
 import { clamp, lerp, rng, noise, fbm, canvas, tex, normalTex, sstep, rayBox } from './util.js';
 import { ZONES, BASES, BRIDGE, ROADS, roadDist, riverZ, fieldAt } from './terrain.js';
 
@@ -8,6 +8,10 @@ const box = (w, h, d, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0) => { const g 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), E = new THREE.Euler(), Z0 = new THREE.Matrix4().makeScale(0, 0, 0);
 
+// Dokusuz küçük malzemeleri (pervaz, demir, kepenk...) köşe rengiyle tek çizime indirir
+let flat; function slim(b) { if (!Array.isArray(b.mat)) return b; const M = b.mat, g = b.geo, F = m => !m.map && !m.transparent && m.side === THREE.FrontSide && (small || m.roughness > .3), n = M.filter(F).length; if (n < 2 || g.groups.length !== M.length) return b; flat ||= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, metalness: .1 });
+  const N = g.attributes.position.count, C = new Float32Array(N * 3).fill(1), src = g.index ? g.index.array : null, out = [], mat = [], gr = []; const add = (q, m) => { const f = F(M[m]); for (let i = q.start; i < q.start + q.count; i++) { const v = src ? src[i] : i; out.push(v); if (f) { const c = M[m].color; C[v * 3] = c.r; C[v * 3 + 1] = c.g; C[v * 3 + 2] = c.b; } } };
+  g.groups.forEach(q => { if (F(M[q.materialIndex])) return; const s = out.length; add(q, q.materialIndex); gr.push([s, out.length - s, mat.push(M[q.materialIndex]) - 1]); }); const s = out.length; g.groups.forEach(q => F(M[q.materialIndex]) && add(q, q.materialIndex)); gr.push([s, out.length - s, mat.push(flat) - 1]); g.setIndex(out); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.clearGroups(); gr.forEach(q => g.addGroup(...q)); return { geo: g, mat }; }
 export class Props {
   constructor(T, scene, U, r) { this.gl = r;
     this.T = T; this.scene = scene; this.U = U; this.cols = []; this.grid = new Map(); this.r = rng(77); this.falling = [];
@@ -24,7 +28,7 @@ export class Props {
       else { const dx = o.x - c.x, dz = o.z - c.z, A = d.x * d.x + d.z * d.z, B = dx * d.x + dz * d.z, C = dx * dx + dz * dz - c.r * c.r, D = B * B - A * C; if (D < 0 || A < 1e-9) continue; const q = (-B - Math.sqrt(D)) / A; if (q < 0 || q > bt) continue; const y = o.y + d.y * q - c.y; if (y > -1 && y < c.h) { bt = q; best = c; } } } }
     return best ? { t: bt, c: best } : null;
   }
-  mk(k, n, ...a) { const b = (Props.cache ||= {})[k + a.join()] ||= BUILD[k](...a); return this.inst(b.geo, b.mat, n); }
+  mk(k, n, ...a) { const b = (Props.cache ||= {})[k + a.join()] ||= slim(BUILD[k](...a)); return this.inst(b.geo, b.mat, n); }
   inst(geo, mat, n, shadow = true) { const m = new THREE.InstancedMesh(geo, mat, n); m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; this.scene.add(m); (this.statics ||= []).push(m); return m; }
   put(m, x, y, z, ry = 0, s = 1, rx = 0, rz = 0) { const i = m.count++; E.set(rx, ry, rz); M.compose(P.set(x, y, z), Q.setFromEuler(E), S.setScalar(s)); m.setMatrixAt(i, M); m.instanceMatrix.needsUpdate = true; return i; }
   // Örneklerin tam listesi saklanır, her bakışta yalnızca görünenler ekran kartına gider
@@ -86,7 +90,7 @@ export class Props {
   }
   plants() { const o = { terrain: this.T, U: this.U, trample: this.T.trample, map: TX.cards }, C = Props.cache; this.rings = C.rings ||= [ring({ ...o, N: 26000, R: 30, mode: 0 }), ring({ ...o, N: 26000, R: 92, mode: 0, W: 1.7, H: .8 }), ring({ ...o, N: 24000, R: 62, mode: 1, W: 1.05, H: 1.02 }), ring({ ...o, N: 2600, R: 34, mode: 2, geo: (() => { const g = new THREE.IcosahedronGeometry(.17, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = V().fromBufferAttribute(p, i), n = .7 + .6 * noise(v.x * 9 + 5, v.y * 9 + v.z * 7 + 5); p.setXYZ(i, v.x * n * 1.3, v.y * n * .7, v.z * n); } g.computeVertexNormals(); return g; })(), mat: mats().rock.clone(), H: .2 })]; for (const m of this.rings) this.scene.add(m);
     const r = this.r, T = this.T, g = C.reed ||= (() => { const a = []; for (let i = 0; i < 2; i++) { const p = new THREE.PlaneGeometry(1.5, 1.9); p.translate(0, .85, 0); const u = p.attributes.uv; for (let j = 0; j < 4; j++) u.setX(j, .2525 + u.getX(j) * .245); p.rotateY(i * 1.57); a.push(p); } const q = mergeGeometries(a), c = new Float32Array(24); for (let i = 0; i < 8; i++) { q.attributes.normal.setXYZ(i, 0, 1, 0); c.fill(q.attributes.position.getY(i) > .8 ? 1 : .4, i * 3, i * 3 + 3); } q.setAttribute('color', new THREE.BufferAttribute(c, 3)); return q; })(), m = this.inst(g, C.reedM ||= foliageMat(TX.cards, this.U, .05), 1100, false); for (let t = 0; t < 30000 && m.count < 1100; t++) { const x = (r() - .5) * 1000, z = riverZ(x) + (r() - .5) * 70, h = T.h(x, z); if (h > -.35 && h < .3 && noise(x / 14, z / 14) > .42 && Math.abs(x - BRIDGE.x) > 9 && roadDist(x, z) > 5) this.put(m, x, h - .05, z, r() * 6.28, .7 + r() * .6); } }
-  setGrass(q) { for (const s of this.sets) { s.cs ??= s.m.castShadow; s.m.castShadow = s.cs && (q.post || s.R > 3.2); s.lim = q.post ? 1 : .72; } const k = q.grass / 16000, n = this.rings; n[0].geometry.instanceCount = Math.min(26000, 17000 * k); n[1].geometry.instanceCount = Math.min(26000, 14000 * k); n[2].geometry.instanceCount = q.grass ? Math.min(24000, 15000 * Math.max(k, .4)) : 5000; n[3].geometry.instanceCount = Math.min(2600, 2000 * k); n[0].userData.u.uR.value = k < .6 ? 20 : 30; n[1].userData.u.uR.value = k < .6 ? 55 : 92; n[2].userData.u.uR.value = k < .6 ? 38 : 62; }
+  setGrass(q) { this.rings.slice(0, 3).forEach(m => m.geometry.setDrawRange(0, q.lite ? 24 : Infinity)); for (const s of this.sets) { s.cs ??= s.m.castShadow; s.m.castShadow = s.cs && (q.post || s.R > 3.2); s.lim = q.post ? 1 : q.shadow ? .6 : .45; } const k = q.grass / 16000, n = this.rings; n[0].geometry.instanceCount = Math.min(26000, 17000 * k); n[1].geometry.instanceCount = Math.min(26000, 14000 * k); n[2].geometry.instanceCount = q.grass ? Math.min(24000, 15000 * Math.max(k, .3)) : 2600; n[3].geometry.instanceCount = Math.min(2600, 2000 * k); n[0].userData.u.uR.value = k < .6 ? 20 : 30; n[1].userData.u.uR.value = k < .6 ? 55 : 92; n[2].userData.u.uR.value = k < .6 ? 38 : 62; }
   // ---- Yıkım ----
   hurt(c, dmg, dir, fx) {
     if (!c.alive || c.hp === undefined) return; this.onHurt?.(c, dmg, dir); c.hp -= dmg; const s = { x: c.x, y: c.y, z: c.z };

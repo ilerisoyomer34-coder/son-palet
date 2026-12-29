@@ -11,11 +11,11 @@ export class Sky {
   constructor(scene, renderer, U) {
     this.scene = scene; this.r = renderer; this.U = U;
     this.uni = { sd: { value: new THREE.Vector3(0, 1, 0) }, sc: { value: new THREE.Color() }, tp: { value: new THREE.Color() }, hz: { value: new THREE.Color() }, cl: { value: .4 }, uT: U.time };
-    this.mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.uni, vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
+    this.mat = new THREE.ShaderMaterial({ defines: { OCT: 5 }, side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.uni, vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
       fragmentShader: `varying vec3 d;uniform vec3 sd,sc,tp,hz;uniform float cl,uT;
       float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y*7.13);}
       float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-      float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.;a*=.5;}return s;}
+      float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<OCT;i++){s+=a*n(p);p=p*2.03+7.;a*=.5;}return s;}
       void main(){vec3 v=normalize(d);float y=max(v.y,0.),m=max(dot(v,sd),0.);
         vec3 c=mix(hz,tp,pow(1.-exp(-y*4.2),.85));c+=sc*(pow(m,7.)*.13+pow(m,60.)*.35)*(1.-cl*.75);
         if(v.y>.015){vec2 p=v.xz/(v.y+.12)*1.25+uT*.004;float a=fb(p),b=fb(p+sd.xz*.22);float k=smoothstep(1.-cl-.28,1.-cl+.24,a+.08);
@@ -25,7 +25,7 @@ export class Sky {
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
-    this.dome = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 20), this.mat); this.dome.frustumCulled = false; this.dome.renderOrder = -10; scene.add(this.dome);
+    this.dome = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 20), this.mat); this.dome.frustumCulled = false; this.dome.renderOrder = 50; scene.add(this.dome);
     this.sun = new THREE.DirectionalLight(0xffffff, 3); this.sun.castShadow = true; scene.add(this.sun, this.sun.target);
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x4a4430, .5); scene.add(this.hemi); this.dir = this.uni.sd.value;
     scene.fog = new THREE.FogExp2(0xffffff, .001);
@@ -40,8 +40,11 @@ export class Sky {
     this.sun.color.setRGB(...s.sun); this.sun.intensity = s.si; this.hemi.color.setRGB(...s.hor); this.hemi.intensity = .35 * s.amb; this.scene.fog.color.setRGB(...s.hor).multiplyScalar(.92); this.scene.fog.density = s.fog; this.r.toneMappingExposure = s.exp;
     this.rain.visible = !!s.rain; this.U.wet.value = s.rain ? 1 : 0;
     const es = new THREE.Scene(), dome = new THREE.Mesh(this.dome.geometry, this.mat), pm = new THREE.PMREMGenerator(this.r), tm = this.r.toneMapping; es.add(dome); this.r.toneMapping = THREE.NoToneMapping;
-    const rt = pm.fromScene(es, .02, .1, 100); this.r.toneMapping = tm; this.env?.dispose(); this.env = rt; this.scene.environment = rt.texture; this.scene.environmentIntensity = .62 * s.amb; pm.dispose();
+    const rt = pm.fromScene(es, .02, .1, 100); this.r.toneMapping = tm; this.env?.dispose(); this.env = rt; this.light(); this.scene.environmentIntensity = .62 * s.amb; pm.dispose();
   }
+  // Telefonda çevre yansıması yerine sade gök ışığı
+  light() { const s = this.cur; if (!s) return; this.scene.environment = this.lite ? null : this.env.texture; this.hemi.intensity = (this.lite ? 3.1 : .35) * s.amb; this.hemi.groundColor.set(this.lite ? 0x7a7462 : 0x4a4430); if (this.lite) this.hemi.color.setRGB(...s.hor.map((v, i) => v * .8 + s.top[i] * .2)); else this.hemi.color.setRGB(...s.hor); }
+  setLite(l) { if (this.lite === l) return; this.lite = l; this.mat.defines.OCT = l ? 3 : 5; this.mat.needsUpdate = true; this.light(); }
   shadow(size) { this.sun.castShadow = size > 0; if (!size) return; const s = this.sun.shadow; if (s.mapSize.x !== size) { s.mapSize.set(size, size); s.map?.dispose(); s.map = null; } s.bias = -.0006; s.normalBias = .05; }
   update(cam, focus, ext = 75) {
     const s = this.sun.shadow, c = s.camera; if (c.right !== ext) { c.left = c.bottom = -ext; c.right = c.top = ext; c.near = 1; c.far = 700; c.updateProjectionMatrix(); }
