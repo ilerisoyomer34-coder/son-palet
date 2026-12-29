@@ -163,7 +163,7 @@ export class Props {
   }
   // ---- Yıkım ----
   hurt(c, dmg, dir, fx) {
-    if (!c.alive || c.hp === undefined) return; c.hp -= dmg; const s = { x: c.x, y: c.y, z: c.z };
+    if (!c.alive || c.hp === undefined) return; this.onHurt?.(c, dmg, dir); c.hp -= dmg; const s = { x: c.x, y: c.y, z: c.z };
     if (c.hp > 0) { if (c.kind === 'house') fx?.dust(V(c.x, c.y + c.h * .5, c.z), 8, 3); return; }
     if (c.kind === 'tree') { c.alive = false; c.tree.dir = Math.atan2(dir.x, dir.z); this.falling.push(c.tree); fx?.debris(V(c.x, c.y + 1, c.z), 6, 'wood'); return 'tree'; }
     if (c.kind === 'house') { this.swap(c.mesh, c.i, c.ruin); c.hp = undefined; c.h = 1.5; c.los = false; if (c.mill) this.sailG.visible = false; for (let i = 0; i < 5; i++) fx?.dust(V(c.x + (Math.random() - .5) * c.size, c.y + 1 + i, c.z + (Math.random() - .5) * c.size), 9, c.size * .7); fx?.debris(V(c.x, c.y + 3, c.z), 26, 'stone'); fx?.smolder(V(c.x, c.y + 1, c.z), 26); return 'house'; }

@@ -20,6 +20,7 @@ Derleme adımı yok, three.js `vendor/` içinde hazır.
 - `src/tank.js` paletli fizik, süspansiyon, kule, zırh kutuları
 - `src/damage.js` delme, sekme, iç parça ve mürettebat hasarı
 - `src/game.js` maç kuralları, mermiler, kamera
+- `src/online.js` oda kodu ve çevrim içi maç (PeerJS)
 - `src/ai.js` yol bulma ve bot kararları
 - `src/terrain.js`, `props.js`, `sky.js` harita, orman, köy, hava
 - `src/tankmodel.js`, `garage.js`, `fx.js`, `audio.js`, `hud.js`, `xray.js`, `ui.js`, `input.js`

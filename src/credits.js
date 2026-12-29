@@ -1,23 +1,5 @@
 export const CREDITS = [
  {
-  "name": "Boeing 737 AEW&C Turkish Air Force",
-  "by": "Muhamad Mirza Arrafi (Sketchfab)",
-  "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
-  "url": "https://sketchfab.com/3d-models/boeing-737-aewc-turkish-air-force-7d4ff1ad05fc43f19ee0a9d1d16f1896"
- },
- {
-  "name": "General Dynamics F-16D Block 60",
-  "by": "Muhamad Mirza Arrafi (Sketchfab)",
-  "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
-  "url": "https://sketchfab.com/3d-models/general-dynamics-f-16d-block-60-ea8edb08d79e4eafa9c794c581f88cf3"
- },
- {
-  "name": "Grumman F-14 Tomcat Fighter Jet",
-  "by": "Muhamad Mirza Arrafi (Sketchfab)",
-  "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
-  "url": "https://sketchfab.com/3d-models/grumman-f-14-tomcat-fighter-jet-ea556e61aebf4153b9b34cdb3a64b559"
- },
- {
   "name": "KV-2 heavy tank 1940",
   "by": "Yury Misiyuk (Sketchfab)",
   "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
@@ -36,18 +18,6 @@ export const CREDITS = [
   "url": "https://sketchfab.com/3d-models/leopard-2a6-main-battle-tank-3440ba1ba8ce48469ae489a99eaca45c"
  },
  {
-  "name": "Lockheed C-141 Starlifter",
-  "by": "Muhamad Mirza Arrafi (Sketchfab)",
-  "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
-  "url": "https://sketchfab.com/3d-models/lockheed-c-141-starlifter-26e2f284ce584d65aebc1e77722af458"
- },
- {
-  "name": "Lockheed P-3 Orion VP-11",
-  "by": "Muhamad Mirza Arrafi (Sketchfab)",
-  "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
-  "url": "https://sketchfab.com/3d-models/lockheed-p-3-orion-vp-11-66f5f500267e43cbaee979abe76b1407"
- },
- {
   "name": "M1A1 Abrams Main Battle Tank",
   "by": "Muhamad Mirza Arrafi (Sketchfab)",
   "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
@@ -58,12 +28,6 @@ export const CREDITS = [
   "by": "mamont nikita (Sketchfab)",
   "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
   "url": "https://sketchfab.com/3d-models/sherman-m4a3-green-set-e-da4aa5094c4a474b896d055ab27f10f5"
- },
- {
-  "name": "Sukhoi SU-35 Fighter Jet",
-  "by": "Muhamad Mirza Arrafi (Sketchfab)",
-  "lic": "CC BY 4.0, oyun için parçalara ayrıldı ve küçültüldü",
-  "url": "https://sketchfab.com/3d-models/sukhoi-su-35-fighter-jet-ec06a0fefc3c44489aafbe9ed129b97d"
  },
  {
   "name": "T-34 85 Tank",

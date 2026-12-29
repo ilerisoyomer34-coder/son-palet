@@ -1,5 +1,10 @@
 # İlerleme
 
+## 0.3.0
+- Oda kodu ve davet linkiyle çevrim içi oyun: 8 kişiye kadar, 4'e 4, boş yerlere bot, maça sonradan katılma
+- Uçak modu ve uçak modelleri kaldırıldı
+- Oda sahibi maçı yürütür (`src/online.js`), bağlantı PeerJS ile kurulur
+
 ## 0.2.0
 - 10 tank ve 6 uçak Sketchfab modelleriyle (CC BY 4.0). Altay hâlâ kodla üretilen model
 - T-62A, Leopard 2A4 ve T-90SM eklendi, araştırma ağacı 5 kademe oldu
@@ -16,7 +21,7 @@
 ## Bilinen sınırlar
 - 10 model dosyası eksik yüklendi, kayıp doku kısımları onarıldı
 - Kare hızı gerçek ekran kartında ve telefonda ölçülmedi
-- Tek harita var. Çok oyunculu, deniz, tekrar izleme ve fotoğraf modu yok
+- Tek harita var. Deniz, tekrar izleme ve fotoğraf modu yok
 
 ## Sıradaki adım
-Gerçek cihazda kare hızını ölçmek, sonra ikinci harita ya da online oda.
+Odayı iki gerçek cihazda denemek, sonra ikinci harita.

@@ -24,7 +24,7 @@ const A = (t, x) => t.style === 'leopard' || t.style === 'altay' ? -x : x;
 
 export class Tank {
   constructor(id, game, { team, name, bot = false, camo = 'factory' }) {
-    const T = this.T = TANKS[id], t = this.t = T.spec; Object.assign(this, { id, game, team, name, bot }); this.m = buildTank(id, camo); game.scene.add(this.m.root); this.lay = layout(id);
+    const T = this.T = TANKS[id], t = this.t = T.spec; Object.assign(this, { id, game, team, name, bot, camo }); this.m = buildTank(id, camo); game.scene.add(this.m.root); this.lay = layout(id);
     this.pos = V(); this.q = new THREE.Quaternion(); this.vel = V(); this.av = V(); this.com = Math.min(.95, t.hull * .52); this.ppos = V(); this.pq = new THREE.Quaternion(); this.rpos = V(); this.rq = new THREE.Quaternion();
     this.throttle = 0; this.steer = 0; this.brake = false; this.engineOn = true; this.comp = new Float32Array(t.n * 2); this.lastPen = new Float32Array(t.n * 2); this.dist = [0, 0]; this.tv = [0, 0]; this.gear = 1; this.rpm = .15; this.shift = 0; this.yaw = 0; this.pitch = 0; this.yr = 0; this.pr = 0; this.aim = V().set(0, 0, 1e3); this.recoil = 0;
     this.mass = T.mass * 1000; const L = t.L, W = t.W, H = t.hull + .5; this.I = [this.mass * (L * L + H * H) / 12, this.mass * (L * L + W * W) / 12 * .9, this.mass * (W * W + H * H) / 12 * 1.25]; this.wx = W / 2 - t.tw / 2; this.wz = this.m.wz;
@@ -66,6 +66,8 @@ export class Tank {
     const lo = gr > 1 ? top(gr - 1) * .6 : 0, hi = gr < 0 ? T.vrev * 1.25 : top(gr), rt = !this.engineOn || this.hp.engine <= 0 || !this.alive ? 0 : clamp(idle + (v - lo) / (hi - lo) * .72 + Math.abs(thr) * .16 + Math.abs(st) * .22, idle, 1); this.rpm = approach(this.rpm, rt, dt * (rt > this.rpm ? 1.5 : .9));
     this.heat = clamp(this.heat + dt * (this.hp.cool <= 0 ? .03 * this.rpm : -.05), 0, 1.3); const yv = this.av.dot(t1.set(0, 1, 0).applyQuaternion(this.q)); for (let s = 0; s < 2; s++) { this.tv[s] = this.speed - yv * this.wx * (s ? -1 : 1) * 1 + this.slip * Math.sign(thr || 0) * 3; this.dist[s] += this.tv[s] * dt; }
   }
+  // Ağdan gelen tank: süspansiyonu araziye oturt, geri tepmeyi sönümle
+  settle(dt) { const N = this.t.n * 2, S = this.game.terrain; let c = 0; for (let i = 0; i < N; i++) { const sd = i < this.t.n ? 0 : 1; r.set(sd ? -this.wx : this.wx, -this.com, this.wz[i % this.t.n]).applyQuaternion(this.q).add(this.pos); const p = S.ground(r.x, r.z, r.y + .6) - (r.y - PHYS.droop); if (p > 0) c++; this.comp[i] = clamp(p - PHYS.droop, -PHYS.droop, .17); } this.contacts = c; this.surf = S.surface(this.pos.x, this.pos.z, this.pos.y); this.recoil = Math.max(0, this.recoil - dt * (this.recoil > .5 ? 7 : 1.4)); }
   collide(props, tanks, dt, fx) { // sabit nesneler ve diğer tanklar (yatay düzlemde)
     const { t } = this, hx = t.W / 2, hz = t.L / 2, list = this._n ||= []; props.near(this.pos.x, this.pos.z, this.Rb, list); this.fwd(f); const yl = Math.hypot(f.x, f.z) || 1, cs = f.z / yl, sn = f.x / yl;
     for (const c of list) {

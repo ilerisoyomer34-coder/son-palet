@@ -1,5 +1,5 @@
 // Oyunun tüm ayarlanabilir değerleri burada. Sayılar oyun dengesi içindir, gerçek teknik veri değildir.
-export const GAME = { name: 'SON PALET', version: '0.2.0', saveKey: 'sonpalet.v1' };
+export const GAME = { name: 'SON PALET', version: '0.3.0', saveKey: 'sonpalet.v1' };
 export const WORLD = { size: 1024, grid: 513, limit: 488, water: 0 };
 export const PHYS = { dt: 1 / 60, sub: 2, g: 9.81, droop: 0.17, damp: 0.42, travel: 0.34 };
 
