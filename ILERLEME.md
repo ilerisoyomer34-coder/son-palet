@@ -6,6 +6,7 @@
 - Yeni zemin, su ve kıyı köpüğü, uzak gölgeler, temas gölgesi, güneş hüzmesi, renk düzeni (Yüksek ve Ultra)
 - HD tank paketi (`assets/models/hd`, yaklaşık 20 MB): bilgisayarda Yüksek/Ultra'da arka planda iner, Ayarlar'dan kapatılır
 - Tanklara çamur, toz ve ıslaklık; yeni patlama ve duman; menüde tank görselleri
+- Logo, uygulama simgesi ve ana ekrana ekleme desteği (`assets/ui`, `manifest.webmanifest`)
 - Görünmeyen nesneler ekran kartına gönderilmiyor
 
 ## 0.3.0
