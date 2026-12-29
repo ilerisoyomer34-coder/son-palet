@@ -1,5 +1,5 @@
 // Oyunun tüm ayarlanabilir değerleri burada. Sayılar oyun dengesi içindir, gerçek teknik veri değildir.
-export const GAME = { name: 'SON PALET', version: '0.3.0', saveKey: 'sonpalet.v1' };
+export const GAME = { name: 'SON PALET', version: '0.4.0', saveKey: 'sonpalet.v1' };
 export const WORLD = { size: 1024, grid: 513, limit: 488, water: 0 };
 export const PHYS = { dt: 1 / 60, sub: 2, g: 9.81, droop: 0.17, damp: 0.42, travel: 0.34 };
 
@@ -105,5 +105,5 @@ export const QUALITY = {
   low:    { tr: 'Düşük', pr: .8, shadow: 0, grass: 0, treeNear: 60, parts: 350, post: false, view: 900 },
   medium: { tr: 'Orta', pr: 1, shadow: 1024, grass: 5000, treeNear: 110, parts: 700, post: false, view: 1400 },
   high:   { tr: 'Yüksek', pr: 1.5, shadow: 2048, grass: 16000, treeNear: 180, parts: 1300, post: true, view: 2200 },
-  ultra:  { tr: 'Ultra', pr: 2, shadow: 4096, grass: 32000, treeNear: 260, parts: 1800, post: true, view: 3000 },
+  ultra:  { tr: 'Ultra', pr: 2, shadow: 4096, grass: 32000, treeNear: 260, parts: 1800, post: true, view: 3000, hdAll: true },
 };

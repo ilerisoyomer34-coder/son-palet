@@ -5,3 +5,6 @@ export const META = {"t34":{"L":6.452,"W":3.08,"hull":1.655,"tw":0.5,"r":0.4,"wy
 const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
 export async function loadTanks(step, dir = 'assets/models/') { const ids = Object.keys(META); let n = 0; await Promise.all(ids.map(async id => { try { registerGLB(id, (await L.loadAsync(dir + id + '.glb')).scene, META[id]); } catch (e) { console.warn('Model yüklenemedi, yedek model kullanılacak:', id, e.message); } step?.(++n / ids.length); })); }
 export const loadGLB = u => L.loadAsync(u).then(g => g.scene);
+
+// HD paket (yaklaşık 20 MB): oyun açıldıktan sonra arka planda, tek tek iner
+let hdP; export function loadHD(step) { return hdP ||= (async () => { const ids = Object.keys(META); let n = 0; for (const id of ids) { try { registerGLB(id, (await L.loadAsync('assets/models/hd/' + id + '.glb')).scene, META[id], true); } catch (e) { console.warn('HD model yüklenemedi:', id, e.message); } step?.(++n, ids.length); } })(); }

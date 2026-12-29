@@ -1,5 +1,13 @@
 # İlerleme
 
+## 0.4.0
+- Yeni harita detayı: 7 ev tipi, kilise, atölye, ahır, taş köprü, çit, duvar, kuyu, araba, fıçı, odun, tabela, lamba, elektrik telleri
+- Yeni ağaçlar (ladin, meşe, huş, kavak), çalı, saz, çiçekli çim, ezilen buğday tarlaları
+- Yeni zemin, su ve kıyı köpüğü, uzak gölgeler, temas gölgesi, güneş hüzmesi, renk düzeni (Yüksek ve Ultra)
+- HD tank paketi (`assets/models/hd`, yaklaşık 20 MB): bilgisayarda Yüksek/Ultra'da arka planda iner, Ayarlar'dan kapatılır
+- Tanklara çamur, toz ve ıslaklık; yeni patlama ve duman; menüde tank görselleri
+- Görünmeyen nesneler ekran kartına gönderilmiyor
+
 ## 0.3.0
 - Oda kodu ve davet linkiyle çevrim içi oyun: 8 kişiye kadar, 4'e 4, boş yerlere bot, maça sonradan katılma
 - Uçak modu ve uçak modelleri kaldırıldı

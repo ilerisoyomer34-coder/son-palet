@@ -23,6 +23,7 @@ Derleme adımı yok, three.js `vendor/` içinde hazır.
 - `src/online.js` oda kodu ve çevrim içi maç (PeerJS)
 - `src/ai.js` yol bulma ve bot kararları
 - `src/terrain.js`, `props.js`, `sky.js` harita, orman, köy, hava
+- `src/build.js` binalar ve eşyalar, `flora.js` ağaç/çim/ekin, `assets.js` dokular, `post.js` görüntü efektleri
 - `src/tankmodel.js`, `garage.js`, `fx.js`, `audio.js`, `hud.js`, `xray.js`, `ui.js`, `input.js`
 
 Değerler oyun dengesi içindir, gerçek teknik veri değildir.

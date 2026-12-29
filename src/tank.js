@@ -24,7 +24,7 @@ const A = (t, x) => t.style === 'leopard' || t.style === 'altay' ? -x : x;
 
 export class Tank {
   constructor(id, game, { team, name, bot = false, camo = 'factory' }) {
-    const T = this.T = TANKS[id], t = this.t = T.spec; Object.assign(this, { id, game, team, name, bot, camo }); this.m = buildTank(id, camo); game.scene.add(this.m.root); this.lay = layout(id);
+    const T = this.T = TANKS[id], t = this.t = T.spec; Object.assign(this, { id, game, team, name, bot, camo }); this.m = buildTank(id, camo, !bot || game.q?.hdAll); game.scene.add(this.m.root); this.lay = layout(id);
     this.pos = V(); this.q = new THREE.Quaternion(); this.vel = V(); this.av = V(); this.com = Math.min(.95, t.hull * .52); this.ppos = V(); this.pq = new THREE.Quaternion(); this.rpos = V(); this.rq = new THREE.Quaternion();
     this.throttle = 0; this.steer = 0; this.brake = false; this.engineOn = true; this.comp = new Float32Array(t.n * 2); this.lastPen = new Float32Array(t.n * 2); this.dist = [0, 0]; this.tv = [0, 0]; this.gear = 1; this.rpm = .15; this.shift = 0; this.yaw = 0; this.pitch = 0; this.yr = 0; this.pr = 0; this.aim = V().set(0, 0, 1e3); this.recoil = 0;
     this.mass = T.mass * 1000; const L = t.L, W = t.W, H = t.hull + .5; this.I = [this.mass * (L * L + H * H) / 12, this.mass * (L * L + W * W) / 12 * .9, this.mass * (W * W + H * H) / 12 * 1.25]; this.wx = W / 2 - t.tw / 2; this.wz = this.m.wz;
@@ -106,7 +106,7 @@ export class Tank {
     test('hull', lo, ld, this.hullBox); const to = lo.clone(); to.x -= this.t.ring[0]; to.y -= this.t.ring[1]; to.z -= this.t.ring[2]; to.applyAxisAngle(UP, -this.yaw); test('turret', to, ld.clone().applyAxisAngle(UP, -this.yaw), this.turBox);
     if (best) { best.point = V().copy(d).multiplyScalar(best.t).add(o); best.normal = best.nm.clone(); if (best.part === 'turret') best.normal.applyAxisAngle(UP, this.yaw); best.normal.applyQuaternion(this.q); } return best;
   }
-  sync(a, dt, near, visible) { // çizim durumu: fizik adımları arasında ara değerleme
+  sync(a, dt, near, visible) { if (this.csh !== near) { this.csh = near; this.m.root.traverse(o => { if (o.isMesh) o.castShadow = near; }); } // çizim durumu: fizik adımları arasında ara değerleme
     this.rpos.lerpVectors(this.ppos, this.pos, a); this.rq.slerpQuaternions(this.pq, this.q, a); const m = this.m; m.root.visible = visible; m.root.position.copy(this.rpos).sub(t1.set(0, this.com, 0).applyQuaternion(this.rq)); m.root.quaternion.copy(this.rq); if (!this.tossed) m.turret.rotation.y = this.yaw; m.gun.rotation.x = -this.pitch; const rc = this.recoil; m.barrel.position.z = -(rc > .5 ? (1 - rc) * 2 : rc * 2) * (m.glb ? .2 : .42); if (visible) animateTracks(m, this.comp, this.dist, near);
   }
   breakTrack(s, on) { this.m.broken[s] = on; this.m.tr0 = false; }
